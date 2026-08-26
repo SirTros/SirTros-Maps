@@ -1,16 +1,29 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
 <title>SirTros-Maps</title>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 
 <style>
-*{box-sizing:border-box}
 
-html,body{
+*{
+box-sizing:border-box;
+}
+
+html,
+body{
 margin:0;
 width:100%;
 height:100%;
@@ -36,47 +49,74 @@ font-size:10px!important;
 background:rgba(255,255,255,.82)!important;
 }
 
+
+/* =========================
+   SEARCH
+========================= */
+
 .searchContainer{
 position:fixed;
 top:18px;
 left:18px;
 width:430px;
-z-index:2000;
+z-index:5000;
 }
 
 .searchBox{
 height:62px;
+
 display:flex;
 align-items:center;
+
 gap:8px;
+
 padding:0 10px;
+
 border:1px solid rgba(255,255,255,.14);
+
 border-radius:20px;
-background:rgba(15,18,25,.92);
-box-shadow:0 15px 45px rgba(0,0,0,.4);
+
+background:rgba(15,18,25,.94);
+
+box-shadow:
+0 15px 45px rgba(0,0,0,.4);
+
 backdrop-filter:blur(22px);
 }
 
 .searchIcon{
 width:43px;
 height:43px;
+
 display:flex;
 align-items:center;
 justify-content:center;
+
 border-radius:14px;
+
 background:rgba(255,255,255,.07);
+
 font-size:19px;
+
+flex-shrink:0;
 }
 
 #search{
 flex:1;
+
 height:100%;
+
 min-width:0;
+
 border:0;
 outline:0;
+
 background:transparent;
+
 color:white;
+
 font-size:16px;
+
 padding:0 8px;
 }
 
@@ -87,14 +127,22 @@ color:#aeb3be;
 .clearSearch{
 width:38px;
 height:38px;
+
 display:none;
+
 align-items:center;
 justify-content:center;
+
 border:0;
+
 border-radius:12px;
+
 background:transparent;
+
 color:#aaa;
+
 font-size:22px;
+
 cursor:pointer;
 }
 
@@ -103,99 +151,246 @@ background:rgba(255,255,255,.08);
 color:white;
 }
 
+
+/* =========================
+   SEARCH RESULTS
+========================= */
+
 .results{
 display:none;
+
 margin-top:8px;
-max-height:400px;
+
+max-height:430px;
+
 overflow:auto;
+
 border:1px solid rgba(255,255,255,.12);
+
 border-radius:18px;
-background:rgba(15,18,25,.95);
-box-shadow:0 15px 45px rgba(0,0,0,.45);
+
+background:rgba(15,18,25,.96);
+
+box-shadow:
+0 15px 45px rgba(0,0,0,.45);
+
 backdrop-filter:blur(22px);
 }
 
 .resultHeader{
 padding:12px 15px 8px;
+
 color:#aab1c0;
+
 font-size:11px;
+
 text-transform:uppercase;
+
 letter-spacing:.8px;
 }
 
 .result{
 display:flex;
+
 align-items:center;
+
 gap:12px;
+
 padding:12px 15px;
+
 color:white;
+
 cursor:pointer;
-transition:.18s ease;
+
+transition:.16s ease;
 }
 
 .result:hover{
 background:rgba(255,255,255,.08);
-transform:scale(1.015);
 }
 
 .resultIcon{
 width:42px;
 height:42px;
+
 display:flex;
+
 align-items:center;
+
 justify-content:center;
+
 border-radius:13px;
+
 background:rgba(79,140,255,.15);
+
+font-size:19px;
+
 flex-shrink:0;
+}
+
+.resultContent{
+min-width:0;
 }
 
 .resultName{
 font-size:14px;
+
 font-weight:700;
+
+white-space:nowrap;
+
+overflow:hidden;
+
+text-overflow:ellipsis;
 }
 
 .resultType{
 margin-top:3px;
+
 color:#aab1c0;
+
 font-size:12px;
+
+white-space:nowrap;
+
+overflow:hidden;
+
+text-overflow:ellipsis;
 }
 
 .noResults{
 padding:24px;
+
 text-align:center;
+
 color:#aab1c0;
 }
 
+
+/* =========================
+   MARKER
+========================= */
+
+.sirtrosMarker{
+width:44px;
+height:44px;
+
+position:relative;
+
+transform:rotate(-45deg);
+
+border-radius:50% 50% 50% 0;
+
+background:
+linear-gradient(
+135deg,
+#4f8cff,
+#795cff
+);
+
+border:3px solid white;
+
+box-shadow:
+0 6px 18px rgba(0,0,0,.45);
+}
+
+.sirtrosMarker::after{
+content:"";
+
+position:absolute;
+
+width:10px;
+height:10px;
+
+left:50%;
+top:50%;
+
+transform:
+translate(-50%,-50%)
+rotate(45deg);
+
+background:white;
+
+border-radius:50%;
+}
+
+
+/* =========================
+   CLUSTERY
+========================= */
+
+.marker-cluster{
+background:rgba(79,140,255,.25)!important;
+}
+
+.marker-cluster div{
+background:#4f8cff!important;
+
+color:white!important;
+
+font-weight:800;
+
+box-shadow:
+0 5px 20px rgba(0,0,0,.35);
+}
+
+
+/* =========================
+   CONTROLS
+========================= */
+
 .controls{
 position:fixed;
+
 right:18px;
 bottom:35px;
-z-index:2000;
+
+z-index:4000;
+
 display:flex;
+
 flex-direction:column;
+
 gap:9px;
 }
 
 .controlButton{
 width:52px;
 height:52px;
+
 display:flex;
+
 align-items:center;
+
 justify-content:center;
+
 border:1px solid rgba(255,255,255,.14);
+
 border-radius:16px;
+
 background:rgba(15,18,25,.9);
+
 color:white;
-box-shadow:0 12px 40px rgba(0,0,0,.4);
+
+box-shadow:
+0 12px 40px rgba(0,0,0,.4);
+
 backdrop-filter:blur(18px);
+
 cursor:pointer;
+
 font-size:23px;
-transition:transform .18s ease,background .18s ease;
+
+transition:
+transform .18s ease,
+background .18s ease;
 }
 
 .controlButton:hover{
 transform:scale(1.1);
-background:rgba(35,38,46,.95);
+
+background:
+rgba(35,38,46,.95);
 }
 
 .controlButton:active{
@@ -203,55 +398,56 @@ transform:scale(.96);
 }
 
 .controlButton.locationActive{
-background:rgba(79,140,255,.3);
+background:
+rgba(79,140,255,.3);
 }
 
 .controlDivider{
 width:38px;
 height:1px;
+
 margin:1px auto;
+
 background:rgba(255,255,255,.15);
 }
 
+
+/* =========================
+   WATERMARK
+========================= */
+
 .watermark{
 position:fixed;
+
 left:20px;
 bottom:20px;
+
 z-index:1500;
+
 color:white;
+
 font-size:18px;
+
 font-weight:800;
-text-shadow:0 2px 8px rgba(0,0,0,.9);
+
+text-shadow:
+0 2px 8px rgba(0,0,0,.9);
+
 pointer-events:none;
 }
 
-.sirtrosMarker{
-width:44px;
-height:44px;
-position:relative;
-transform:rotate(-45deg);
-border-radius:50% 50% 50% 0;
-background:linear-gradient(135deg,#4f8cff,#795cff);
-border:3px solid white;
-box-shadow:0 6px 18px rgba(0,0,0,.45);
-}
 
-.sirtrosMarker::after{
-content:"";
-position:absolute;
-width:10px;
-height:10px;
-left:50%;
-top:50%;
-transform:translate(-50%,-50%) rotate(45deg);
-background:white;
-border-radius:50%;
-}
+/* =========================
+   ORIGINAL PLACE OVERLAY
+========================= */
 
 .placeOverlay{
 position:fixed;
+
 inset:0;
+
 z-index:9000;
+
 pointer-events:none;
 }
 
@@ -261,16 +457,28 @@ pointer-events:auto;
 
 .placeCard{
 position:absolute;
+
 left:0;
 top:0;
 bottom:0;
+
 width:min(560px,94vw);
+
 overflow-y:auto;
-background:rgba(13,16,22,.98);
+
+background:
+rgba(13,16,22,.98);
+
 color:white;
-box-shadow:20px 0 70px rgba(0,0,0,.4);
-transform:translateX(-105%);
+
+box-shadow:
+20px 0 70px rgba(0,0,0,.4);
+
+transform:
+translateX(-105%);
+
 opacity:.7;
+
 transition:
 transform .5s cubic-bezier(.16,1,.3,1),
 opacity .35s ease;
@@ -278,24 +486,39 @@ opacity .35s ease;
 
 .placeOverlay.active .placeCard{
 transform:translateX(0);
+
 opacity:1;
 }
 
 .backButton{
 position:absolute;
+
 top:20px;
 left:20px;
+
 z-index:20;
+
 width:48px;
 height:48px;
+
 border:1px solid rgba(255,255,255,.15);
+
 border-radius:15px;
-background:rgba(15,18,25,.88);
+
+background:
+rgba(15,18,25,.88);
+
 color:white;
+
 font-size:26px;
+
 cursor:pointer;
-box-shadow:0 10px 30px rgba(0,0,0,.35);
-transition:transform .18s ease;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.35);
+
+transition:
+transform .18s ease;
 }
 
 .backButton:hover{
@@ -304,181 +527,294 @@ transform:scale(1.1);
 
 .detailContent{
 width:100%;
+
 min-height:100%;
-padding:95px 30px 60px;
+
+padding:
+95px 30px 60px;
 }
 
 .detailTitle{
 font-size:44px;
+
 font-weight:850;
+
 line-height:1.08;
+
 letter-spacing:-1.5px;
 }
 
 .detailType{
 margin-top:9px;
+
 color:#aab1c0;
+
 font-size:16px;
 }
 
 .detailDescription{
 margin-top:25px;
+
 color:#dce1ea;
+
 font-size:16px;
+
 line-height:1.65;
 }
 
+
+/* =========================
+   PHOTOS
+========================= */
+
 .detailPhotos{
 position:relative;
+
 display:flex;
+
 align-items:flex-start;
+
 justify-content:center;
+
 min-height:330px;
+
 margin-top:30px;
-padding:15px 20px 30px;
+
+padding:
+15px 20px 30px;
 }
 
 .photoPage{
 position:relative;
+
 width:100%;
+
 max-width:470px;
+
 z-index:3;
+
 cursor:pointer;
+
 transition:.3s ease;
 }
 
 .photoPage img{
 display:block;
+
 width:100%;
+
 height:290px;
+
 object-fit:cover;
+
 border-radius:20px;
+
 background:#191d25;
+
 box-shadow:
 0 18px 45px rgba(0,0,0,.42),
 0 0 0 1px rgba(255,255,255,.08);
 }
 
 .photoPage:hover{
-transform:translateY(-8px) scale(1.025);
+transform:
+translateY(-8px)
+scale(1.025);
+
 z-index:20;
 }
 
 .photoPage.page2{
 position:absolute;
+
 top:30px;
+
 left:50%;
-transform:translateX(-47%) rotate(2.5deg);
+
+transform:
+translateX(-47%)
+rotate(2.5deg);
+
 z-index:2;
+
 width:91%;
 }
 
 .photoPage.page2:hover{
-transform:translateX(-47%) translateY(-8px) rotate(1deg) scale(1.025);
+transform:
+translateX(-47%)
+translateY(-8px)
+rotate(1deg)
+scale(1.025);
 }
 
 .photoPage.page3{
 position:absolute;
+
 top:45px;
+
 left:50%;
-transform:translateX(-53%) rotate(-3deg);
+
+transform:
+translateX(-53%)
+rotate(-3deg);
+
 z-index:1;
+
 width:86%;
 }
 
 .photoPage.page3:hover{
-transform:translateX(-53%) translateY(-8px) rotate(-1deg) scale(1.025);
+transform:
+translateX(-53%)
+translateY(-8px)
+rotate(-1deg)
+scale(1.025);
 }
 
 .detailPhotoCount{
 margin-top:4px;
+
 color:#9fa7b7;
+
 font-size:13px;
+
 text-align:center;
 }
 
+
+/* =========================
+   GALLERY
+========================= */
+
 .gallery{
 position:fixed;
+
 inset:0;
+
 z-index:30000;
+
 display:flex;
+
 align-items:center;
+
 justify-content:center;
-background:rgba(4,6,10,.96);
+
+background:
+rgba(4,6,10,.96);
+
 backdrop-filter:blur(14px);
+
 opacity:0;
+
 pointer-events:none;
-transition:opacity .3s ease;
+
+transition:
+opacity .3s ease;
 }
 
 .gallery.active{
 opacity:1;
+
 pointer-events:auto;
 }
 
 .galleryImageBox{
 position:relative;
+
 width:min(94vw,1400px);
+
 height:min(86vh,900px);
+
 display:flex;
+
 align-items:center;
+
 justify-content:center;
 }
 
 #galleryImage{
 max-width:100%;
+
 max-height:100%;
+
 object-fit:contain;
+
 border-radius:20px;
-box-shadow:0 25px 90px rgba(0,0,0,.6);
+
+box-shadow:
+0 25px 90px rgba(0,0,0,.6);
 }
 
 .galleryClose,
 .galleryPrev,
 .galleryNext{
 position:fixed;
+
 z-index:10;
+
 border:1px solid rgba(255,255,255,.15);
-background:rgba(20,23,30,.9);
+
+background:
+rgba(20,23,30,.9);
+
 color:white;
+
 cursor:pointer;
-transition:transform .18s ease;
+
+transition:
+transform .18s ease;
 }
 
 .galleryClose{
 top:20px;
+
 right:20px;
+
 width:50px;
 height:50px;
+
 border-radius:16px;
+
 font-size:28px;
 }
 
 .galleryPrev,
 .galleryNext{
 top:50%;
+
 width:56px;
 height:56px;
+
 border-radius:17px;
+
 font-size:28px;
 }
 
 .galleryPrev{
 left:20px;
-transform:translateY(-50%);
+
+transform:
+translateY(-50%);
 }
 
 .galleryNext{
 right:20px;
-transform:translateY(-50%);
+
+transform:
+translateY(-50%);
 }
 
 .galleryPrev:hover{
-transform:translateY(-50%) scale(1.1);
+transform:
+translateY(-50%)
+scale(1.1);
 }
 
 .galleryNext:hover{
-transform:translateY(-50%) scale(1.1);
+transform:
+translateY(-50%)
+scale(1.1);
 }
 
 .galleryClose:hover{
@@ -487,58 +823,105 @@ transform:scale(1.1);
 
 .galleryCounter{
 position:fixed;
+
 top:25px;
+
 left:50%;
-transform:translateX(-50%);
+
+transform:
+translateX(-50%);
+
 padding:9px 15px;
+
 border:1px solid rgba(255,255,255,.13);
+
 border-radius:13px;
-background:rgba(20,23,30,.9);
+
+background:
+rgba(20,23,30,.9);
+
 color:white;
+
 font-size:14px;
+
 font-weight:700;
+
 z-index:10;
 }
 
 .galleryTitle{
 position:fixed;
+
 bottom:25px;
+
 left:50%;
-transform:translateX(-50%);
+
+transform:
+translateX(-50%);
+
 padding:10px 16px;
+
 border-radius:13px;
-background:rgba(20,23,30,.9);
+
+background:
+rgba(20,23,30,.9);
+
 color:white;
+
 font-size:14px;
+
 z-index:10;
 }
 
+
+/* =========================
+   LOADING
+========================= */
+
 .loading{
 position:fixed;
+
 inset:0;
+
 z-index:25000;
+
 display:flex;
+
 align-items:center;
+
 justify-content:center;
-background:rgba(5,7,10,.22);
+
+background:
+rgba(5,7,10,.22);
+
 opacity:0;
+
 pointer-events:none;
-transition:opacity .2s ease;
+
+transition:
+opacity .2s ease;
 }
 
 .loading.active{
 opacity:1;
+
 pointer-events:auto;
 }
 
 .loadingBox{
 width:82px;
 height:82px;
+
 display:flex;
+
 align-items:center;
+
 justify-content:center;
+
 border-radius:22px;
+
 background:#050505;
+
 box-shadow:
 0 20px 70px rgba(0,0,0,.6),
 0 0 0 1px rgba(255,255,255,.08);
@@ -547,90 +930,152 @@ box-shadow:
 .spinner{
 width:34px;
 height:34px;
+
 border:4px solid rgba(255,255,255,.16);
+
 border-top-color:white;
+
 border-radius:50%;
-animation:spin .75s linear infinite;
+
+animation:
+spin .75s linear infinite;
 }
 
 @keyframes spin{
-to{transform:rotate(360deg)}
+
+to{
+transform:rotate(360deg);
 }
+
+}
+
+
+/* =========================
+   NOTIFICATION
+========================= */
 
 .notification{
 position:fixed;
+
 left:50%;
+
 top:22px;
+
 z-index:40000;
-width:min(430px,calc(100vw - 30px));
+
+width:min(
+430px,
+calc(100vw - 30px)
+);
+
 display:flex;
+
 align-items:center;
+
 gap:13px;
+
 padding:14px 17px;
+
 border:1px solid rgba(255,255,255,.14);
+
 border-radius:17px;
-background:rgba(15,18,25,.94);
+
+background:
+rgba(15,18,25,.94);
+
 color:white;
-box-shadow:0 18px 50px rgba(0,0,0,.45);
+
+box-shadow:
+0 18px 50px rgba(0,0,0,.45);
+
 backdrop-filter:blur(20px);
-transform:translate(-50%,-150%);
+
+transform:
+translate(-50%,-150%);
+
 opacity:0;
-transition:.35s cubic-bezier(.22,1,.36,1);
+
+transition:
+.35s cubic-bezier(.22,1,.36,1);
 }
 
 .notification.show{
-transform:translate(-50%,0);
+transform:
+translate(-50%,0);
+
 opacity:1;
 }
 
 .notificationIcon{
 width:40px;
 height:40px;
+
 display:flex;
+
 align-items:center;
+
 justify-content:center;
+
 flex-shrink:0;
+
 border-radius:13px;
-background:rgba(79,140,255,.18);
+
+background:
+rgba(79,140,255,.18);
 }
 
 .notificationTitle{
 font-weight:800;
+
 margin-bottom:2px;
 }
 
 .notificationText{
 font-size:14px;
+
 line-height:1.4;
 }
+
+
+/* =========================
+   MOBILE
+========================= */
 
 @media(max-width:700px){
 
 .searchContainer{
 top:10px;
+
 left:10px;
+
 right:10px;
+
 width:auto;
 }
 
 .searchBox{
 height:56px;
+
 border-radius:17px;
 }
 
 .controls{
 right:10px;
+
 bottom:25px;
 }
 
 .controlButton{
 width:48px;
+
 height:48px;
 }
 
 .watermark{
 left:12px;
+
 bottom:12px;
+
 font-size:16px;
 }
 
@@ -639,7 +1084,8 @@ width:90vw;
 }
 
 .detailContent{
-padding:82px 18px 50px;
+padding:
+82px 18px 50px;
 }
 
 .detailTitle{
@@ -648,7 +1094,9 @@ font-size:32px;
 
 .detailPhotos{
 min-height:290px;
+
 padding-left:5px;
+
 padding-right:5px;
 }
 
@@ -658,70 +1106,200 @@ height:240px;
 
 .galleryImageBox{
 width:94vw;
+
 height:75vh;
 }
 
 .galleryPrev,
 .galleryNext{
 width:46px;
+
 height:46px;
 }
 
-.galleryPrev{left:10px}
-.galleryNext{right:10px}
+.galleryPrev{
+left:10px;
+}
+
+.galleryNext{
+right:10px;
+}
 
 .galleryClose{
 top:12px;
+
 right:12px;
 }
+
 }
+
+
+/* =========================
+   SMALL PHONE
+========================= */
+
+@media(max-width:420px){
+
+.searchBox{
+height:53px;
+}
+
+.searchIcon{
+width:39px;
+height:39px;
+}
+
+#search{
+font-size:15px;
+}
+
+.results{
+max-height:340px;
+}
+
+.placeCard{
+width:94vw;
+
+left:3vw;
+}
+
+.detailTitle{
+font-size:29px;
+}
+
+.detailDescription{
+font-size:14px;
+}
+
+}
+
 </style>
 </head>
 
 <body>
 
+
 <div id="map"></div>
 
+
+<!-- =========================
+     SEARCH
+========================= -->
+
 <div class="searchContainer">
+
 <div class="searchBox">
-<div class="searchIcon">🔎</div>
-<input id="search" type="text" placeholder="Hledat v SirTros-Maps" autocomplete="off">
-<button id="clearSearch" class="clearSearch">×</button>
+
+<div class="searchIcon">
+🔎
 </div>
-<div id="results" class="results"></div>
+
+<input
+id="search"
+type="text"
+placeholder="Hledat místo nebo adresu"
+autocomplete="off"
+>
+
+<button
+id="clearSearch"
+class="clearSearch"
+>
+×
+</button>
+
 </div>
+
+<div
+id="results"
+class="results"
+></div>
+
+</div>
+
+
+<!-- =========================
+     CONTROLS
+========================= -->
 
 <div class="controls">
 
-<button id="locationButton" class="controlButton">⦿</button>
+<button
+id="locationButton"
+class="controlButton"
+title="Moje poloha"
+>
+⦿
+</button>
 
 <div class="controlDivider"></div>
 
-<button id="zoomPlus" class="controlButton">+</button>
+<button
+id="zoomPlus"
+class="controlButton"
+>
++
+</button>
 
-<button id="zoomMinus" class="controlButton">−</button>
+<button
+id="zoomMinus"
+class="controlButton"
+>
+−
+</button>
 
 </div>
 
-<div class="watermark">SirTros-Maps</div>
 
-<div id="placeOverlay" class="placeOverlay">
+<div class="watermark">
+SirTros-Maps
+</div>
+
+
+<!-- =========================
+     ORIGINAL PLACE OVERLAY
+========================= -->
+
+<div
+id="placeOverlay"
+class="placeOverlay"
+>
 
 <div class="placeCard">
 
-<button id="backButton" class="backButton">←</button>
+<button
+id="backButton"
+class="backButton"
+>
+←
+</button>
 
 <div class="detailContent">
 
-<div id="detailTitle" class="detailTitle"></div>
+<div
+id="detailTitle"
+class="detailTitle"
+></div>
 
-<div id="detailType" class="detailType"></div>
+<div
+id="detailType"
+class="detailType"
+></div>
 
-<div id="detailDescription" class="detailDescription"></div>
+<div
+id="detailDescription"
+class="detailDescription"
+></div>
 
-<div id="detailPhotos" class="detailPhotos"></div>
+<div
+id="detailPhotos"
+class="detailPhotos"
+></div>
 
-<div id="detailPhotoCount" class="detailPhotoCount"></div>
+<div
+id="detailPhotoCount"
+class="detailPhotoCount"
+></div>
 
 </div>
 
@@ -729,69 +1307,163 @@ right:12px;
 
 </div>
 
-<div id="gallery" class="gallery">
 
-<div id="galleryCounter" class="galleryCounter">1 / 1</div>
+<!-- =========================
+     GALLERY
+========================= -->
 
-<button id="galleryClose" class="galleryClose">×</button>
+<div
+id="gallery"
+class="gallery"
+>
 
-<button id="galleryPrev" class="galleryPrev">‹</button>
+<div
+id="galleryCounter"
+class="galleryCounter"
+>
+1 / 1
+</div>
+
+<button
+id="galleryClose"
+class="galleryClose"
+>
+×
+</button>
+
+<button
+id="galleryPrev"
+class="galleryPrev"
+>
+‹
+</button>
 
 <div class="galleryImageBox">
-<img id="galleryImage" alt="Galerie">
+
+<img
+id="galleryImage"
+alt="Galerie"
+>
+
 </div>
 
-<button id="galleryNext" class="galleryNext">›</button>
+<button
+id="galleryNext"
+class="galleryNext"
+>
+›
+</button>
 
-<div id="galleryTitle" class="galleryTitle"></div>
+<div
+id="galleryTitle"
+class="galleryTitle"
+></div>
 
 </div>
 
-<div id="loading" class="loading">
+
+<!-- =========================
+     LOADING
+========================= -->
+
+<div
+id="loading"
+class="loading"
+>
+
 <div class="loadingBox">
+
 <div class="spinner"></div>
-</div>
+
 </div>
 
-<div id="notification" class="notification">
+</div>
 
-<div id="notificationIcon" class="notificationIcon">⚠️</div>
+
+<!-- =========================
+     NOTIFICATION
+========================= -->
+
+<div
+id="notification"
+class="notification"
+>
+
+<div
+id="notificationIcon"
+class="notificationIcon"
+>
+⚠️
+</div>
 
 <div class="notificationText">
 
-<div id="notificationTitle" class="notificationTitle">Oznámení</div>
+<div
+id="notificationTitle"
+class="notificationTitle"
+>
+Oznámení
+</div>
 
-<div id="notificationMessage"></div>
+<div
+id="notificationMessage"
+></div>
 
 </div>
 
 </div>
+
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
 <script src="mista.js"></script>
+
 
 <script>
 
+/* =========================
+   MAPA
+========================= */
+
 const map=L.map("map",{
+
 zoomControl:false,
+
 minZoom:7,
+
 maxZoom:19,
+
 worldCopyJump:false
+
 });
 
+
 const czechView=L.latLngBounds(
+
 [48.15,11.75],
+
 [51.40,19.35]
+
 );
 
+
 L.tileLayer(
+
 "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+
 {
+
 maxZoom:19,
-attribution:"© OpenStreetMap contributors"
+
+attribution:
+"© OpenStreetMap contributors"
+
 }
+
 ).addTo(map);
+
 
 map.fitBounds(czechView);
 
@@ -799,458 +1471,1432 @@ map.setMaxBounds(czechView);
 
 map.options.maxBoundsViscosity=.65;
 
+
+/* =========================
+   MARKER ICON
+========================= */
+
 const markerIcon=L.divIcon({
+
 className:"",
-html:'<div class="sirtrosMarker"></div>',
+
+html:
+'<div class="sirtrosMarker"></div>',
+
 iconSize:[44,44],
+
 iconAnchor:[22,44]
+
 });
 
-const markers=[];
 
-const overlay=document.getElementById("placeOverlay");
-const loading=document.getElementById("loading");
+/* =========================
+   CLUSTER
+========================= */
 
-const detailTitle=document.getElementById("detailTitle");
-const detailType=document.getElementById("detailType");
-const detailDescription=document.getElementById("detailDescription");
-const detailPhotos=document.getElementById("detailPhotos");
-const detailPhotoCount=document.getElementById("detailPhotoCount");
+const markerCluster=
+L.markerClusterGroup({
+
+showCoverageOnHover:false,
+
+zoomToBoundsOnClick:true,
+
+spiderfyOnMaxZoom:true,
+
+disableClusteringAtZoom:15,
+
+maxClusterRadius:55,
+
+animate:true
+
+});
+
+
+map.addLayer(markerCluster);
+
+
+/* =========================
+   OVERLAY
+========================= */
+
+const placeOverlay=
+document.getElementById(
+"placeOverlay"
+);
+
+const loading=
+document.getElementById(
+"loading"
+);
+
+const detailTitle=
+document.getElementById(
+"detailTitle"
+);
+
+const detailType=
+document.getElementById(
+"detailType"
+);
+
+const detailDescription=
+document.getElementById(
+"detailDescription"
+);
+
+const detailPhotos=
+document.getElementById(
+"detailPhotos"
+);
+
+const detailPhotoCount=
+document.getElementById(
+"detailPhotoCount"
+);
+
 
 let currentPhotos=[];
+
 let currentPhotoIndex=0;
+
 let currentPlaceName="";
 
-const gallery=document.getElementById("gallery");
-const galleryImage=document.getElementById("galleryImage");
-const galleryCounter=document.getElementById("galleryCounter");
-const galleryTitle=document.getElementById("galleryTitle");
 
-function showNotification(title,message,icon="⚠️"){
-
-document.getElementById("notificationTitle").textContent=title;
-document.getElementById("notificationMessage").textContent=message;
-document.getElementById("notificationIcon").textContent=icon;
-
-const n=document.getElementById("notification");
-
-n.classList.add("show");
-
-clearTimeout(window.notificationTimer);
-
-window.notificationTimer=setTimeout(()=>{
-n.classList.remove("show");
-},4000);
-
-}
+/* =========================
+   OPEN ORIGINAL PLACE
+========================= */
 
 function openPlace(place){
 
-loading.classList.add("active");
+/*
+   Tohle je důležité:
+   pouze místo z mista.js
+   může otevřít overlay.
+*/
+
+if(place.external){
+
+return;
+
+}
+
+
+loading.classList.add(
+"active"
+);
+
 
 setTimeout(()=>{
 
-detailTitle.textContent=place.jmeno||"";
-detailType.textContent=place.podpopis||"";
-detailDescription.textContent=place.popis||"";
+detailTitle.textContent=
+place.jmeno || "";
+
+detailType.textContent=
+place.podpopis || "";
+
+detailDescription.textContent=
+place.popis || "";
+
 
 detailPhotos.innerHTML="";
+
 detailPhotoCount.textContent="";
 
-currentPhotos=Array.isArray(place.fotky)?place.fotky:[];
-currentPlaceName=place.jmeno||"";
+
+currentPhotos=
+Array.isArray(place.fotky)
+? place.fotky
+: [];
+
+
+currentPlaceName=
+place.jmeno || "";
+
 
 if(currentPhotos.length){
 
-currentPhotos.forEach((photo,index)=>{
+currentPhotos.forEach(
+(photo,index)=>{
 
-const page=document.createElement("div");
+const page=
+document.createElement("div");
 
-page.className="photoPage";
+page.className=
+"photoPage";
+
 
 if(index===1){
-page.classList.add("page2");
+
+page.classList.add(
+"page2"
+);
+
 }
+
 
 if(index>=2){
-page.classList.add("page3");
+
+page.classList.add(
+"page3"
+);
+
 }
 
-const img=document.createElement("img");
+
+const img=
+document.createElement("img");
+
 
 img.src=photo;
-img.alt=place.jmeno||"";
+
+img.alt=
+place.jmeno || "";
+
 
 page.appendChild(img);
 
+
 page.onclick=()=>{
+
 openGallery(index);
+
 };
 
-detailPhotos.appendChild(page);
+
+detailPhotos.appendChild(
+page
+);
 
 });
+
 
 detailPhotoCount.textContent=
 "📷 "+
 currentPhotos.length+
-(currentPhotos.length===1?" fotka":" fotek");
+(
+currentPhotos.length===1
+? " fotka"
+: " fotek"
+);
 
 }
 
-overlay.classList.add("active");
 
-loading.classList.remove("active");
+placeOverlay.classList.add(
+"active"
+);
+
+
+loading.classList.remove(
+"active"
+);
 
 },300);
 
 }
 
-document.getElementById("backButton").onclick=()=>{
-overlay.classList.remove("active");
+
+/* =========================
+   BACK
+========================= */
+
+document.getElementById(
+"backButton"
+).onclick=()=>{
+
+placeOverlay.classList.remove(
+"active"
+);
+
 };
+
+
+/* =========================
+   GALLERY
+========================= */
+
+const gallery=
+document.getElementById(
+"gallery"
+);
+
+const galleryImage=
+document.getElementById(
+"galleryImage"
+);
+
+const galleryCounter=
+document.getElementById(
+"galleryCounter"
+);
+
+const galleryTitle=
+document.getElementById(
+"galleryTitle"
+);
+
 
 function openGallery(index){
 
 if(!currentPhotos.length){
+
 return;
+
 }
+
 
 currentPhotoIndex=index;
 
 updateGallery();
 
-gallery.classList.add("active");
+gallery.classList.add(
+"active"
+);
 
 }
+
 
 function updateGallery(){
 
-galleryImage.src=currentPhotos[currentPhotoIndex];
+galleryImage.src=
+currentPhotos[
+currentPhotoIndex
+];
+
 
 galleryCounter.textContent=
-(currentPhotoIndex+1)+
+(
+currentPhotoIndex+1
+)+
 " / "+
 currentPhotos.length;
 
-galleryTitle.textContent=currentPlaceName;
+
+galleryTitle.textContent=
+currentPlaceName;
 
 }
+
 
 function closeGallery(){
-gallery.classList.remove("active");
+
+gallery.classList.remove(
+"active"
+);
+
 }
 
-document.getElementById("galleryClose").onclick=closeGallery;
 
-document.getElementById("galleryPrev").onclick=()=>{
+document.getElementById(
+"galleryClose"
+).onclick=
+closeGallery;
 
-if(currentPhotos.length<=1)return;
+
+document.getElementById(
+"galleryPrev"
+).onclick=()=>{
+
+if(currentPhotos.length<=1){
+
+return;
+
+}
+
 
 currentPhotoIndex--;
 
+
 if(currentPhotoIndex<0){
-currentPhotoIndex=currentPhotos.length-1;
+
+currentPhotoIndex=
+currentPhotos.length-1;
+
 }
+
 
 updateGallery();
 
 };
 
-document.getElementById("galleryNext").onclick=()=>{
 
-if(currentPhotos.length<=1)return;
+document.getElementById(
+"galleryNext"
+).onclick=()=>{
+
+if(currentPhotos.length<=1){
+
+return;
+
+}
+
 
 currentPhotoIndex++;
 
-if(currentPhotoIndex>=currentPhotos.length){
+
+if(
+currentPhotoIndex>=
+currentPhotos.length
+){
+
 currentPhotoIndex=0;
+
 }
+
 
 updateGallery();
 
 };
 
+
 gallery.onclick=(event)=>{
 
-if(event.target===gallery){
+if(
+event.target===gallery
+){
+
 closeGallery();
+
 }
 
 };
 
+
+/* =========================
+   MARKERY Z MISTA.JS
+========================= */
+
 mista.forEach(place=>{
 
-const marker=L.marker(
+const marker=
+L.marker(
+
 [
 place.latitude,
 place.longitude
 ],
+
 {
 icon:markerIcon
 }
-).addTo(map);
 
-marker.on("click",()=>{
+);
+
+
+marker.on(
+"click",
+()=>{
 
 map.flyTo(
+
 [
 place.latitude,
 place.longitude
 ],
+
 16,
+
 {
 duration:.8
 }
+
 );
 
+
 setTimeout(()=>{
+
 openPlace(place);
+
 },500);
 
 });
 
-markers.push({
-place:place,
-marker:marker
-});
 
-});
-
-document.getElementById("zoomPlus").onclick=()=>{
-map.zoomIn();
-};
-
-document.getElementById("zoomMinus").onclick=()=>{
-map.zoomOut();
-};
-
-const search=document.getElementById("search");
-const results=document.getElementById("results");
-const clearSearch=document.getElementById("clearSearch");
-
-search.addEventListener("input",()=>{
-
-const text=search.value.trim().toLowerCase();
-
-results.innerHTML="";
-
-clearSearch.style.display=text?"flex":"none";
-
-if(!text){
-
-results.style.display="none";
-return;
-
-}
-
-const found=mista.filter(place=>
-String(place.jmeno||"").toLowerCase().includes(text)||
-String(place.podpopis||"").toLowerCase().includes(text)||
-String(place.popis||"").toLowerCase().includes(text)
+markerCluster.addLayer(
+marker
 );
 
-results.innerHTML=
-'<div class="resultHeader">'+
-found.length+
-(found.length===1?" výsledek":" výsledků")+
-"</div>";
+});
 
-if(!found.length){
 
-results.innerHTML+=
-'<div class="noResults">🔎<br><br>Nic jsme nenašli</div>';
+/* =========================
+   ZOOM
+========================= */
 
-results.style.display="block";
+document.getElementById(
+"zoomPlus"
+).onclick=()=>{
 
-return;
+map.zoomIn();
+
+};
+
+
+document.getElementById(
+"zoomMinus"
+).onclick=()=>{
+
+map.zoomOut();
+
+};
+
+
+/* =========================
+   SEARCH
+========================= */
+
+const search=
+document.getElementById(
+"search"
+);
+
+const results=
+document.getElementById(
+"results"
+);
+
+const clearSearch=
+document.getElementById(
+"clearSearch"
+);
+
+
+let searchTimer=null;
+
+
+/* =========================
+   ESCAPE HTML
+========================= */
+
+function escapeHTML(value){
+
+return String(value || "")
+
+.replaceAll(
+"&",
+"&amp;"
+)
+
+.replaceAll(
+"<",
+"&lt;"
+)
+
+.replaceAll(
+">",
+"&gt;"
+)
+
+.replaceAll(
+'"',
+"&quot;"
+)
+
+.replaceAll(
+"'",
+"&#039;"
+);
 
 }
 
-found.forEach(place=>{
 
-const result=document.createElement("div");
+/* =========================
+   LOCAL RESULTS
+========================= */
+
+function getLocalResults(
+text
+){
+
+return mista.filter(
+place=>{
+
+const name=
+String(
+place.jmeno || ""
+).toLowerCase();
+
+
+const type=
+String(
+place.podpopis || ""
+).toLowerCase();
+
+
+const desc=
+String(
+place.popis || ""
+).toLowerCase();
+
+
+const address=
+String(
+place.adresa || ""
+).toLowerCase();
+
+
+return (
+
+name.includes(text) ||
+
+type.includes(text) ||
+
+desc.includes(text) ||
+
+address.includes(text)
+
+);
+
+});
+
+}
+
+
+/* =========================
+   LOCAL RESULT
+========================= */
+
+function addLocalResult(
+place
+){
+
+const result=
+document.createElement(
+"div"
+);
 
 result.className="result";
 
+
 result.innerHTML=
+
 '<div class="resultIcon">📍</div>'+
-'<div>'+
-'<div class="resultName">'+place.jmeno+"</div>"+
+
+'<div class="resultContent">'+
+
+'<div class="resultName">'+
+
+escapeHTML(
+place.jmeno
+)+
+
+'</div>'+
+
 '<div class="resultType">'+
-(place.podpopis||"Místo")+
-"</div>"+
-"</div>";
+
+escapeHTML(
+place.podpopis ||
+"Místo"
+)+
+
+'</div>'+
+
+'</div>';
+
 
 result.onclick=()=>{
 
-results.style.display="none";
-search.value=place.jmeno;
+results.style.display=
+"none";
+
+
+search.value=
+place.jmeno;
+
+
+clearSearch.style.display=
+"flex";
+
 
 map.flyTo(
+
 [
 place.latitude,
 place.longitude
 ],
+
 16,
+
 {
-duration:.9
+duration:1
 }
+
 );
 
-setTimeout(()=>{
+
+/*
+   TADY SE OTEVŘE
+   PŮVODNÍ OVERLAY
+*/
+
 openPlace(place);
-},900);
 
 };
 
-results.appendChild(result);
+
+results.appendChild(
+result
+);
+
+}
+
+
+/* =========================
+   ADDRESS SEARCH
+========================= */
+
+async function searchAddress(
+text
+){
+
+try{
+
+const url=
+
+"https://nominatim.openstreetmap.org/search?"+
+"format=jsonv2"+
+"&addressdetails=1"+
+"&limit=5"+
+"&countrycodes=cz"+
+"&q="+
+encodeURIComponent(text);
+
+
+const response=
+await fetch(
+url,
+{
+
+headers:{
+"Accept":
+"application/json"
+}
+
+}
+);
+
+
+if(!response.ok){
+
+return [];
+
+}
+
+
+const data=
+await response.json();
+
+
+return data.map(
+item=>({
+
+jmeno:
+item.display_name
+.split(",")
+.slice(0,2)
+.join(","),
+
+podpopis:
+item.type ||
+"Adresa",
+
+popis:
+item.display_name,
+
+latitude:
+Number(item.lat),
+
+longitude:
+Number(item.lon),
+
+/*
+   external = true
+   znamená:
+   NENÍ z mista.js
+*/
+
+external:true
+
+})
+);
+
+
+}catch(error){
+
+console.warn(
+"Vyhledávání adresy selhalo:",
+error
+);
+
+return [];
+
+}
+
+}
+
+
+/* =========================
+   ADDRESS RESULT
+========================= */
+
+function addAddressResult(
+place
+){
+
+const result=
+document.createElement(
+"div"
+);
+
+result.className="result";
+
+
+result.innerHTML=
+
+'<div class="resultIcon">🏠</div>'+
+
+'<div class="resultContent">'+
+
+'<div class="resultName">'+
+
+escapeHTML(
+place.jmeno
+)+
+
+'</div>'+
+
+'<div class="resultType">'+
+
+escapeHTML(
+place.podpopis ||
+"Adresa"
+)+
+
+'</div>'+
+
+'</div>';
+
+
+result.onclick=()=>{
+
+results.style.display=
+"none";
+
+
+search.value=
+place.jmeno;
+
+
+clearSearch.style.display=
+"flex";
+
+
+/*
+   Pouze přesun mapy.
+   ŽÁDNÝ placeOverlay.
+*/
+
+map.flyTo(
+
+[
+place.latitude,
+place.longitude
+],
+
+17,
+
+{
+duration:1
+}
+
+);
+
+};
+
+
+results.appendChild(
+result
+);
+
+}
+
+
+/* =========================
+   INPUT
+========================= */
+
+search.addEventListener(
+"input",
+()=>{
+
+const text=
+search.value
+.trim()
+.toLowerCase();
+
+
+clearTimeout(
+searchTimer
+);
+
+
+clearSearch.style.display=
+text
+? "flex"
+: "none";
+
+
+results.innerHTML="";
+
+
+if(!text){
+
+results.style.display=
+"none";
+
+return;
+
+}
+
+
+/*
+   VLASTNÍ MÍSTA
+*/
+
+const local=
+getLocalResults(text);
+
+
+if(local.length){
+
+const header=
+document.createElement(
+"div"
+);
+
+header.className=
+"resultHeader";
+
+header.textContent=
+"SirTros-Maps";
+
+results.appendChild(
+header
+);
+
+
+local
+.slice(0,8)
+.forEach(
+addLocalResult
+);
+
+}
+
+
+/*
+   ADRESY
+*/
+
+const addressHeader=
+document.createElement(
+"div"
+);
+
+addressHeader.className=
+"resultHeader";
+
+addressHeader.textContent=
+"Adresy";
+
+results.appendChild(
+addressHeader
+);
+
+
+results.style.display=
+"block";
+
+
+searchTimer=
+setTimeout(
+async()=>{
+
+const addresses=
+await searchAddress(
+search.value.trim()
+);
+
+
+if(
+search.value
+.trim()
+.toLowerCase()
+!== text
+){
+
+return;
+
+}
+
+
+if(!addresses.length){
+
+if(!local.length){
+
+results.innerHTML=
+'<div class="noResults">'+
+'🔎<br><br>'+
+'Nic jsme nenašli'+
+'</div>';
+
+}
+
+return;
+
+}
+
+
+const existing=
+new Set(
+
+local.map(
+p=>
+String(
+p.jmeno
+).toLowerCase()
+)
+
+);
+
+
+addresses.forEach(
+place=>{
+
+if(
+existing.has(
+String(
+place.jmeno
+).toLowerCase()
+)
+){
+
+return;
+
+}
+
+
+addAddressResult(
+place
+);
 
 });
 
-results.style.display="block";
+},
+350
+);
 
 });
+
+
+/* =========================
+   CLEAR
+========================= */
 
 clearSearch.onclick=()=>{
 
 search.value="";
-results.style.display="none";
-clearSearch.style.display="none";
+
+results.innerHTML="";
+
+results.style.display=
+"none";
+
+clearSearch.style.display=
+"none";
+
 search.focus();
 
 };
 
+
+/* =========================
+   CLICK OUTSIDE
+========================= */
+
+document.addEventListener(
+"click",
+event=>{
+
+if(
+!event.target.closest(
+".searchContainer"
+)
+){
+
+results.style.display=
+"none";
+
+}
+
+});
+
+
+/* =========================
+   MY LOCATION
+========================= */
+
 let myLocationMarker=null;
 
-document.getElementById("locationButton").onclick=()=>{
 
-if(!navigator.geolocation){
+document.getElementById(
+"locationButton"
+).onclick=()=>{
+
+if(
+!navigator.geolocation
+){
 
 showNotification(
+
 "Poloha není dostupná",
+
 "Toto zařízení nepodporuje určování polohy.",
+
 "📍"
+
 );
 
 return;
 
 }
 
-const button=document.getElementById("locationButton");
 
-button.classList.add("locationActive");
+const button=
+document.getElementById(
+"locationButton"
+);
 
-loading.classList.add("active");
+button.classList.add(
+"locationActive"
+);
+
+loading.classList.add(
+"active"
+);
+
 
 navigator.geolocation.getCurrentPosition(
 
 position=>{
 
-const lat=position.coords.latitude;
-const lon=position.coords.longitude;
+const lat=
+position.coords.latitude;
 
-if(!czechView.contains([lat,lon])){
+const lon=
+position.coords.longitude;
 
-loading.classList.remove("active");
-button.classList.remove("locationActive");
+
+if(
+!czechView.contains(
+[lat,lon]
+)
+){
+
+loading.classList.remove(
+"active"
+);
+
+button.classList.remove(
+"locationActive"
+);
+
 
 showNotification(
+
 "Mimo Českou republiku",
+
 "Tvoje poloha je mimo oblast SirTros-Maps.",
+
 "🇨🇿"
+
 );
 
 return;
 
 }
 
-if(myLocationMarker){
-map.removeLayer(myLocationMarker);
+
+if(
+myLocationMarker
+){
+
+map.removeLayer(
+myLocationMarker
+);
+
 }
 
-const locationIcon=L.divIcon({
+
+const locationIcon=
+L.divIcon({
+
 className:"",
-html:'<div class="locationMarker"></div>',
-iconSize:[22,22],
-iconAnchor:[11,11]
+
+html:
+
+'<div style="' +
+
+"width:22px;"+
+"height:22px;"+
+"border-radius:50%;"+
+"background:#4285f4;"+
+"border:4px solid white;"+
+"box-shadow:0 2px 12px rgba(0,0,0,.4);"+
+
+'"></div>',
+
+iconSize:
+[22,22],
+
+iconAnchor:
+[11,11]
+
 });
 
-myLocationMarker=L.marker(
+
+myLocationMarker=
+L.marker(
+
 [lat,lon],
+
 {
-icon:locationIcon,
-zIndexOffset:1000
+
+icon:
+locationIcon,
+
+zIndexOffset:
+1000
+
 }
+
 ).addTo(map);
 
+
 map.flyTo(
+
 [lat,lon],
+
 16,
+
 {
+
 duration:1.2,
+
 easeLinearity:.15
+
 }
+
 );
+
 
 setTimeout(()=>{
 
-loading.classList.remove("active");
+loading.classList.remove(
+"active"
+);
+
 
 showNotification(
+
 "Poloha nalezena",
+
 "Mapa byla přesunuta na tvoji polohu.",
+
 "📍"
+
 );
 
 },1250);
 
 },
 
+
 error=>{
 
-loading.classList.remove("active");
-button.classList.remove("locationActive");
+loading.classList.remove(
+"active"
+);
+
+button.classList.remove(
+"locationActive"
+);
+
 
 showNotification(
+
 "Poloha není dostupná",
+
 "Nešlo zjistit tvoji aktuální polohu.",
+
 "⚠️"
+
 );
 
 },
 
+
 {
+
 enableHighAccuracy:true,
+
 timeout:10000,
+
 maximumAge:0
+
 }
 
 );
 
 };
 
-document.addEventListener("keydown",event=>{
 
-if(gallery.classList.contains("active")){
+/* =========================
+   NOTIFICATION
+========================= */
 
-if(event.key==="Escape"){
+function showNotification(
+title,
+message,
+icon="⚠️"
+){
+
+document.getElementById(
+"notificationTitle"
+).textContent=
+title;
+
+
+document.getElementById(
+"notificationMessage"
+).textContent=
+message;
+
+
+document.getElementById(
+"notificationIcon"
+).textContent=
+icon;
+
+
+const n=
+document.getElementById(
+"notification"
+);
+
+
+n.classList.add(
+"show"
+);
+
+
+clearTimeout(
+window.notificationTimer
+);
+
+
+window.notificationTimer=
+setTimeout(()=>{
+
+n.classList.remove(
+"show"
+);
+
+},4000);
+
+}
+
+
+/* =========================
+   KEYBOARD
+========================= */
+
+document.addEventListener(
+"keydown",
+event=>{
+
+if(
+gallery.classList.contains(
+"active"
+)
+){
+
+if(
+event.key==="Escape"
+){
+
 closeGallery();
-}
-
-if(event.key==="ArrowLeft"){
-document.getElementById("galleryPrev").click();
-}
-
-if(event.key==="ArrowRight"){
-document.getElementById("galleryNext").click();
-}
 
 }
+
+if(
+event.key==="ArrowLeft"
+){
+
+document.getElementById(
+"galleryPrev"
+).click();
+
+}
+
+if(
+event.key==="ArrowRight"
+){
+
+document.getElementById(
+"galleryNext"
+).click();
+
+}
+
+return;
+
+}
+
+
+if(
+event.key==="Escape"
+){
+
+placeOverlay.classList.remove(
+"active"
+);
+
+results.style.display=
+"none";
+
+}
+
+});
+
+
+/* =========================
+   START
+========================= */
+
+window.addEventListener(
+"load",
+()=>{
+
+setTimeout(()=>{
+
+map.invalidateSize();
+
+},200);
 
 });
 
 </script>
 
 </body>
-</html>
+  </html>
